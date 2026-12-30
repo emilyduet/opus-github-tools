@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  15 秒珍珠奶茶廣告（Claude Opus 5.6＋Tone.js）
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/opus-github-tools/works/5_tone/index.html
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/opus-github-tools/works/5_tone/index.html"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "15 秒珍珠奶茶廣告（Claude Opus 5.6＋Tone.js）", "url": "https://emilyduet.github.io/opus-github-tools/works/5_tone/index.html", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今天也辛苦了｜15 秒配樂</title>
+<link rel="icon" href="data:,">
+<style>:root{--bg:#2a1a12;--ink:#f8ecdc;--dim:#c3a88f;--line:#5a4030;--tea:#c9793a;--milk:#f3dfc3;--pearl:#120a06;--hot:#ffb45e}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Microsoft JhengHei,PingFang TC,Noto Sans TC,sans-serif;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:40px clamp(20px,5vw,72px)}h1{margin:0;font-size:clamp(32px,5vw,56px);letter-spacing:.06em}p{margin:6px 0 0;color:var(--dim);font-size:17px}.bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}button{font:inherit;font-size:20px;font-weight:700;border:0;border-radius:12px;padding:14px 30px;cursor:pointer;background:var(--hot);color:#2a1a12;min-width:150px}button.sub{background:transparent;color:var(--ink);border:1.5px solid var(--dim);font-weight:400}button:disabled{opacity:.5;cursor:wait}button:focus-visible{outline:3px solid var(--milk);outline-offset:3px}#clock{font-variant-numeric:tabular-nums;font-size:20px;color:var(--dim)}.wrap{overflow-x:auto}svg{display:block;width:100%;min-width:760px;height:auto}svg text{font-family:inherit}</style>
+</head>
+<body>
+<header>
+<h1>今天也辛苦了</h1>
+<p>15 秒珍珠奶茶廣告的配樂和音效，全部由程式即時合成。</p>
+</header>
+<div class="bar">
+<button id="play">播放</button>
+<button id="save" class="sub">下載 WAV</button>
+<span id="clock">0.0 / 15.0 秒</span>
+</div>
+<div class="wrap"><svg id="tl" viewBox="0 0 1500 330" role="img" aria-label="聲音時間軸"></svg></div>
+<script src="../../vendor/tone/Tone.js"></script>
+<script src="score.js"></script>
+<script>const S=window.Score,$=t=>document.getElementById(t),NS="http://www.w3.org/2000/svg",tl=$("tl"),X=t=>100*t,marks=[];function el(t,e,n){const a=document.createElementNS(NS,t);for(const t in e)a.setAttribute(t,e[t]);return n&&(a.textContent=n),tl.append(a),a}[[0,5,"珍珠"],[5,9,"茶和牛奶"],[9,12,"封膜、插吸管"],[12,15,"標語"]].forEach(([t,e,n],a)=>{el("rect",{x:X(t),y:44,width:X(e-t),height:236,fill:a%2?"#33211700":"#332117"}),el("text",{x:X(t)+12,y:30,fill:"#c3a88f","font-size":22},n)});for(let t=0;t<=15;t++)el("line",{x1:X(t),x2:X(t),y1:280,y2:288,stroke:"#8a6c55"}),el("text",{x:X(t)+(0===t?2:15===t?-2:0),y:312,fill:"#c3a88f","font-size":18,"text-anchor":0===t?"start":15===t?"end":"middle"},String(t));const midi=t=>Tone.Frequency(t).toMidi();S.PEARLS.forEach(t=>t.hits.forEach((e,n)=>{const a=235-7*(midi(t.note)-67)+7*n;marks.push({t:e.t,end:e.t+.12,on:"#ffb45e",off:"#120a06",e:el("circle",{cx:X(e.t),cy:a,r:n?7*e.v+1:11,fill:"#120a06",stroke:"#c9793a","stroke-width":n?.8:1.6})})}));const block=(t,e,n,a,o,c,l)=>{marks.push({t,end:e,on:"#ffb45e",off:o,e:el("rect",{x:X(t),y:n,width:X(e-t),height:a,rx:8,fill:o})}),c&&el("text",{x:X((t+e)/2),y:n+a/2+8,fill:l,"font-size":22,"text-anchor":"middle","font-weight":700},c)};block(S.TEA.start,S.TEA.end,90,56,"#c9793a","倒茶","#2a1a12"),block(S.MILK.start,S.MILK.end,90,56,"#f3dfc3","倒牛奶","#2a1a12"),block(8,9,176,46,"#dcab77","混合","#2a1a12"),block(S.SEAL.film,S.SEAL.film+.25,90,56,"#a58a74","",""),block(S.SEAL.press,S.SEAL.press+.45,90,56,"#a58a74","",""),block(S.SEAL.ding,S.SEAL.ding+.4,90,56,"#a58a74","",""),el("text",{x:X(9.7),y:180,fill:"#f8ecdc","font-size":20,"text-anchor":"middle"},"滑過、壓下、叮"),marks.push({t:S.POP,end:S.POP+.3,on:"#ffb45e",off:"#f3dfc3",e:el("circle",{cx:X(S.POP)+26,cy:118,r:28,fill:"#f3dfc3"})}),el("text",{x:X(S.POP)+26,y:127,fill:"#2a1a12","font-size":26,"text-anchor":"middle","font-weight":700},"啵"),[..."今天也辛苦了"].forEach((t,e)=>{const n=S.TITLE+.25*e;marks.push({t:n,end:n+.3,on:"#ffb45e",off:"#f8ecdc",e:el("text",{x:X(n)+14,y:128,fill:"#f8ecdc","font-size":25,"font-weight":700,"text-anchor":"middle"},t)})}),marks.push({t:S.SUBTITLE,end:S.SUBTITLE+1,on:"#ffb45e",off:"#c3a88f",e:el("text",{x:X(S.SUBTITLE),y:200,fill:"#c3a88f","font-size":22},"喝一杯再走")});const head=el("line",{x1:0,x2:0,y1:40,y2:288,stroke:"#ffb45e","stroke-width":3});let graph=null,raf=0;function paint(t){head.setAttribute("x1",X(t)),head.setAttribute("x2",X(t)),$("clock").textContent=t.toFixed(1)+" / 15.0 秒",marks.forEach(e=>{const n=t>0&&t>=e.t&&t<e.end;e.is!==n&&(e.is=n,e.e.setAttribute("fill",n?e.on:e.off))})}function stop(){cancelAnimationFrame(raf);const t=Tone.getTransport();if(t.stop(),t.cancel(0),graph){const t=graph;graph=null,t.fade.gain.cancelScheduledValues(Tone.now()),t.fade.gain.rampTo(0,.04),setTimeout(()=>t.dispose(),200)}$("play").textContent="播放",paint(0)}async function play(){$("play").disabled=!0,await Tone.start(),graph=await S.build(),$("play").disabled=!1,$("play").textContent="停止";const t=Tone.getTransport();t.start("+0.1",0),function e(){const n=Math.max(0,t.seconds);if(n>=S.DURATION)return stop();paint(n),raf=requestAnimationFrame(e)}()}$("play").onclick=()=>graph?stop():play(),$("save").onclick=async()=>{const t=$("save");t.disabled=!0,t.textContent="輸出中";const e=S.toWav(await S.renderBuffer()),n=document.createElement("a");n.href=URL.createObjectURL(new Blob([e],{type:"audio/wav"})),n.download="out.wav",n.click(),t.disabled=!1,t.textContent="下載 WAV"};</script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),o=location.hostname;for(const o of["pointerdown","mousedown","touchstart","click"])t.addEventListener(o,t=>t.stopPropagation());o&&"emilyduet.github.io"!==o&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(o)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/opus-github-tools/works/5_tone/index.html"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/opus-github-tools/works/5_tone/index.html\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+</body>
+</html>
